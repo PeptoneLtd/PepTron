@@ -4,6 +4,7 @@ export NCCL_TIMEOUT=3600
 export TORCH_NCCL_ENABLE_MONITORING=0
 export TORCHDYNAMO_SUPPRESS_ERRORS=1
 export CUDA_LAUNCH_BLOCKING=1
+export NEMO_LOG_LEVEL=WARNING
 export PYTHONPATH=.
 
 # num_gpus = min(N, n_gpus_available) with N=len(CSV_FILE)
