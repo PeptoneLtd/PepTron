@@ -1,17 +1,16 @@
 # PepTron - Multi-domain Protein Ensemble Generator
 
-[![bioRxiv](https://img.shields.io/badge/bioRxiv-2025.10.18.680935-b31b1b.svg)](https://www.biorxiv.org/content/10.1101/2025.10.18.680935v2)
+[![bioRxiv](https://img.shields.io/badge/bioRxiv-2025.10.18.680935-b31b1b.svg)](https://www.biorxiv.org/content/10.1101/2025.10.18.680935)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.17306061.svg)](https://doi.org/10.5281/zenodo.17306061)
 [![Source Code](https://img.shields.io/badge/-PeptoneBench-000000?style=flat&logo=github&logoColor=ffffff&labelColor=gray)](https://github.com/PeptoneLtd/PeptoneBench) [![Source Code](https://img.shields.io/badge/-IDP--o-000000?style=flat&logo=github&logoColor=ffffff&labelColor=gray)](https://github.com/PeptoneLtd/IDP-o)
-[![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Model-yellow)](https://huggingface.co/spaces/PeptoneLtd/PepTron)
+[![Hugging Face](https://img.shields.io/badge/🤗%20Hugging%20Face-Model-yellow)](https://huggingface.co/PeptoneLtd/PepTron)
 
 PepTron is a sequence to ensemble generative model designed to accurately represent protein ensembles with any level 
 of disorder content.
 This makes it the ideal choice for multi-domain proteins, which are the most common target class in cutting-edge therapeutics.
+The model weights are available on [Hugging Face](https://huggingface.co/PeptoneLtd/PepTron).
 
 ![Demo](assets/peptron.gif)
-
-PepTron is also available as a stand-alone application on [HuggingFace](https://huggingface.co/spaces/PeptoneLtd/PepTron)!
 
 
 ## Installation
@@ -30,10 +29,13 @@ docker run --gpus all -it --rm peptron:latest
 
 ## Pre-trained Models
 
-Pre-trained PepTron checkpoints are available for download at [https://zenodo.org/records/17306061](https://zenodo.org/records/17306061).
+Pre-trained PepTron checkpoints are available on Hugging Face at [PeptoneLtd/PepTron](https://huggingface.co/PeptoneLtd/PepTron):
 
-- `PepTron`: best performance across the whole proteome
-- `PepTron-base`: model pre-trained on the PDB, used for the fine-tuning on disordered regions to get `PepTron`
+- `PepTron` (folder `peptron-checkpoint`): best performance across the whole proteome
+- `PepTron-base` (folder `peptron-base-checkpoint`): model pre-trained on the PDB, used for the fine-tuning on disordered regions to get `PepTron`
+
+`PepTron` is also archived on Zenodo at [https://zenodo.org/records/17306061](https://zenodo.org/records/17306061) (`PepTron.tar.gz`).
+The weights are released under the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) license.
 
 ## Quick Start
 
@@ -59,7 +61,11 @@ protein2,MSHHWGYGKHNGPEHWHKDFPIAKGERQSPVDID
 
 #### 3. Download checkpoint
 
-Download `PepTron.tar.gz` from [here](https://zenodo.org/records/17306061) and unzip it.
+Download the checkpoint from [Hugging Face](https://huggingface.co/PeptoneLtd/PepTron):
+```bash
+hf download PeptoneLtd/PepTron --include "peptron-checkpoint/*" --local-dir .
+```
+(or download `PepTron.tar.gz` from [Zenodo](https://zenodo.org/records/17306061) and unzip it).
 
 The `peptron-checkpoint` directory is your checkpoint.
 
@@ -249,7 +255,7 @@ If you use PepTron in your research, please cite:
   journal   = {bioRxiv},
   publisher = {Cold Spring Harbor Laboratory},
   doi       = {10.1101/2025.10.18.680935},
-  url       = {https://www.biorxiv.org/content/early/2025/10/19/2025.10.18.680935}
+  url       = {https://www.biorxiv.org/content/10.1101/2025.10.18.680935}
 }
 ```
 
